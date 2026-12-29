@@ -1,23 +1,23 @@
 ---
 name: three-ai-review
-description: Run a structured 3-pass Draft -> Critic -> Polish workflow on any important strategy, copy, email, or plan before shipping.
+description: Run a structured 3-pass Builder -> Adversarial Critic -> Editor workflow on any important plan, code change, or document before shipping.
 ---
 
-# Three-Pass Review Workflow
+# Three-Pass Deliberation Workflow
 
-Use this workflow whenever a deliverable matters (sales copy, client proposals, video scripts, architecture plans, or business decisions).
+Use this workflow whenever a deliverable matters (architecture plans, pull requests, technical docs, client proposals, or business decisions). Never let a single pass grade its own homework.
 
 ## Pass 1 — Draft (Builder Hat)
-- Read `templates/context-card.md` first so tone, audience, and constraints are locked.
-- Produce a clear, concrete Version 1 focused on plain-English outcomes (zero buzzwords).
+1. Read `memory/context-card.md` and run `python3 tools/memory_recall.py "<topic>"` first so constraints and past decisions are loaded.
+2. Produce a concrete Version 1 focused on verifiable outcomes and exact mechanics.
 
-## Pass 2 — Red-Team Critique (Skeptic Hat)
-Review Version 1 brutally from the reader's or customer's perspective:
-1. Where is the copy vague, wordy, or unbelievable?
-2. What obvious objection did Version 1 ignore?
-3. What single section can be cut in half without losing value?
+## Pass 2 — Adversarial Critique (Skeptic Hat)
+Switch hats — or send Version 1 to a second independent model (e.g., a local reviewer via LM Studio/Ollama) — and attack it specifically on:
+1. **Unverified assumptions:** Which claim has no command output, source file, or proof backing it?
+2. **Failure modes & edge cases:** What breaks in production, under retries, or when a file/service is missing?
+3. **Bloat & hype:** Which paragraphs can be cut in half without losing technical clarity?
 
-## Pass 3 — Final Polish (Editor Hat)
-- Apply every valid fix from Pass 2 cleanly in place.
-- Remove filler phrases ("elevate", "supercharge", "game-changer", "seamless").
-- Return ONLY the clean, ready-to-use final output plus a 3-bullet summary of what improved.
+## Pass 3 — Synthesis & Clean In-Place Edit (Editor Hat)
+1. Apply every valid fix from Pass 2 cleanly in place (no `_v2` copies, no dead branches).
+2. Run `python3 tools/preflight.py` if workspace files were edited.
+3. Return the final artifact plus a 3-bullet summary of what the adversarial pass caught and changed.
