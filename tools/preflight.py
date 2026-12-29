@@ -9,7 +9,7 @@ Checks:
   1. workspace-structure  Required core files and .gitignore secret protections
   2. python-syntax        ast.parse across workspace .py files
   3. unicode-hygiene      Bans zero-width watermarks and bidi override chars
-  4. ayos-rule            Flags stray .bak/_v2/_new files & unguarded setInterval
+  4. anti-slop-rule       Flags stray .bak/_v2/_new files & unguarded setInterval
   5. secret-scan          Catches common live API key & private key patterns
   6. markdown-links       Verifies local relative Markdown links exist
 
@@ -164,12 +164,12 @@ def check_unicode_hygiene(root: Path, files: List[Path]) -> CheckResult:
     return CheckResult("unicode-hygiene", True, "Zero invisible watermarks or bidi override characters found")
 
 
-def check_ayos_rule(root: Path, files: List[Path]) -> CheckResult:
+def check_anti_slop_rule(root: Path, files: List[Path]) -> CheckResult:
     issues: List[str] = []
     for path in files:
         rel = path.relative_to(root)
         if STRAY_FILE_PATTERN.search(path.name):
-            issues.append(f"Stray backup/V2 file (Ayo's Rule): {rel}")
+            issues.append(f"Stray backup/V2 file (Anti-Slop Rule): {rel}")
         if path.suffix.lower() in {".js", ".ts", ".jsx", ".tsx", ".html"}:
             try:
                 text = path.read_text(encoding="utf-8", errors="replace")
@@ -180,8 +180,8 @@ def check_ayos_rule(root: Path, files: List[Path]) -> CheckResult:
             ):
                 issues.append(f"Unguarded setInterval without page-visibility lifecycle check: {rel}")
     if issues:
-        return CheckResult("ayos-rule", False, f"{len(issues)} Ayo's Rule violation(s)", issues)
-    return CheckResult("ayos-rule", True, "Zero stray .bak/_v2 files and zero unguarded setInterval loops")
+        return CheckResult("anti-slop-rule", False, f"{len(issues)} Anti-Slop Rule violation(s)", issues)
+    return CheckResult("anti-slop-rule", True, "Zero stray .bak/_v2 files and zero unguarded setInterval loops")
 
 
 def check_secrets(root: Path, files: List[Path]) -> CheckResult:
@@ -242,7 +242,7 @@ def run_preflight(root: Path) -> List[CheckResult]:
         check_workspace_structure(root),
         check_python_syntax(root, files),
         check_unicode_hygiene(root, files),
-        check_ayos_rule(root, files),
+        check_anti_slop_rule(root, files),
         check_secrets(root, files),
         check_markdown_links(root, files),
     ]

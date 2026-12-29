@@ -14,7 +14,7 @@ Clone the repo and run the deterministic preflight checker and memory recall too
 git clone https://github.com/lmunyana007/the-ai-mentor-starter.git
 cd the-ai-mentor-starter
 
-# 1. Run the deterministic preflight gate (checks syntax, secrets, Unicode watermarks, Ayo's Rule, links)
+# 1. Run the deterministic preflight gate (checks syntax, secrets, Unicode watermarks, Anti-Slop Rule, links)
 python3 tools/preflight.py
 
 # 2. Query plain-Markdown workspace memory before starting a task
@@ -27,7 +27,7 @@ Sample output from `python3 tools/preflight.py`:
 [PASS] workspace-structure  All required core files and .gitignore secret guards present
 [PASS] python-syntax        2 Python file(s) parsed cleanly (ast.parse)
 [PASS] unicode-hygiene      Zero invisible watermarks or bidi override characters found
-[PASS] ayos-rule            Zero stray .bak/_v2 files and zero unguarded setInterval loops
+[PASS] anti-slop-rule       Zero stray .bak/_v2 files and zero unguarded setInterval loops
 [PASS] secret-scan          Zero hardcoded API key or private key patterns detected
 [PASS] markdown-links       All local relative Markdown links resolved cleanly
 
@@ -46,7 +46,7 @@ Every section in [`AGENTS.md`](AGENTS.md) targets a concrete failure mode:
 |---|---|---|
 | **WAT 3-Layer Separation** | Probabilistic accuracy compounding downward across steps (`0.9^5 = 59%`) | Offload repeatable checks & transforms to deterministic scripts in `tools/` |
 | **Workspace & Secret Containment** | Agents reading `.env` or `~/.ssh` while debugging and leaking secrets into logs/commits | Explicit path boundary + `.gitignore` + `secret-scan` in `tools/preflight.py` |
-| **Ayo's Rule (Anti-Slop)** | Parallel `_v2` / `.bak` clutter causing circular edits; unguarded `setInterval` loops draining CPU/quotas | In-place refactoring rule + automated `ayos-rule` check in `tools/preflight.py` |
+| **Anti-Slop Rule** | Parallel `_v2` / `.bak` clutter causing circular edits; unguarded `setInterval` loops draining CPU/quotas | In-place refactoring rule + automated `anti-slop-rule` check in `tools/preflight.py` |
 | **Multi-Model Deliberation** | Single-model echo chambers rationalizing their own blind spots | Structured Builder -> Adversarial Critic -> Editor passes in `.agents/skills/` |
 | **Proof-of-Completion & Errata Loop** | Agents declaring "Done!" without proof, or repeating the same bug three sessions later | Done criteria + `ledger/errata-log.md` -> promote recurring bugs into `tools/preflight.py` |
 | **Plain-Markdown Recall / Retain** | Session amnesia forcing you to re-explain voice, constraints, and past architecture calls | `memory/context-card.md` + YAML-frontmatter notes queried via `tools/memory_recall.py` |

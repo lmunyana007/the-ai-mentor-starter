@@ -10,7 +10,7 @@ created: 2026-12-29
 This redacted example shows the minimum bar required before an agent may report a non-trivial task as complete.
 
 ## Task
-Add automated Ayo's Rule polling check and Markdown link validator to `tools/preflight.py`.
+Add automated Anti-Slop Rule polling check and Markdown link validator to `tools/preflight.py`.
 
 ## Done Criteria (Defined Before Editing)
 1. `tools/preflight.py` detects any `.js`/`.html` file containing `setInterval(` without a page-visibility guard (`document.hidden`, `visibilitychange`, or `visibilityState`).
@@ -25,7 +25,7 @@ Add automated Ayo's Rule polling check and Markdown link validator to `tools/pre
   - Exit status: `0`
   - Result: `"ok": true, "passed": 6, "failed": 0`
 - Negative test (temporary fixture with unguarded `setInterval` removed after verification):
-  - Exit status: `1` (`[FAIL] ayos-rule`)
+  - Exit status: `1` (`[FAIL] anti-slop-rule`)
 
 ## Follow-Up
 None. Changes verified cleanly in place with zero stray files.

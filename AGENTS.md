@@ -28,7 +28,7 @@ Separate probabilistic reasoning from deterministic execution:
 
 ---
 
-## 3. Code Quality & Anti-Pattern Prevention (Ayo's Rule)
+## 3. Code Quality & Anti-Pattern Prevention (Anti-Slop Rule)
 
 1. **No Indefinite Unchecked Client Polling:**
    - Frontends and dashboards must never run unthrottled `setInterval` / continuous `fetch` loops without page visibility lifecycle guards (`document.hidden` / `visibilitychange`).
